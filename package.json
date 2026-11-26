@@ -1,0 +1,28 @@
+{
+    "name": "ecom-user",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "nodemon src/server.js",
+        "start": "node src/server.js",
+        "db:generate": "prisma generate",
+        "db:migrate": "prisma migrate dev",
+        "db:studio": "prisma studio"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "dependencies": {
+        "@prisma/client": "6.19.0",
+        "bcryptjs": "3.0.2",
+        "express": "5.1.0",
+        "helmet": "8.1.0",
+        "jsonwebtoken": "9.0.2",
+        "zod": "3.25.76"
+    },
+    "devDependencies": {
+        "nodemon": "3.1.10",
+        "prisma": "6.19.0"
+    }
+}
