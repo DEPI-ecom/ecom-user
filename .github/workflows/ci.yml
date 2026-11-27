@@ -21,7 +21,7 @@ jobs:
     env:
       NODE_ENV: test
       DATABASE_URL: postgresql://marketly:marketly_dev_password@localhost:5432/users_db?schema=public
-      JWT_SECRET: ci-only-secret
+      JWT_SECRET: ci-only-secret-for-github-actions-tests-0123456789
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
