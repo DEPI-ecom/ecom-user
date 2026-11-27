@@ -4,6 +4,7 @@ import helmet from "helmet";
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import healthRoutes from "./routes/health.routes.js";
+import internalRoutes from "./routes/internal.routes.js";
 
 import {
     notFound,
@@ -21,6 +22,7 @@ app.use(express.json({
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 app.use("/health", healthRoutes);
+app.use("/internal", internalRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

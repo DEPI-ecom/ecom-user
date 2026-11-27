@@ -120,6 +120,36 @@ export async function updateAddress(req, res) {
     });
 }
 
+// Internal: called by the Order service during checkout. The caller forwards the customer's JWT.
+export async function getInternalAddress(req, res) {
+    if (req.params.userId !== req.authUserId) {
+        throw new AppError(
+            403,
+            "Token does not match the requested user",
+            "FORBIDDEN"
+        );
+    }
+
+    const address = await prisma.address.findFirst({
+        where: {
+            id: req.params.addressId,
+            userId: req.authUserId
+        }
+    });
+
+    if (!address) {
+        throw new AppError(
+            404,
+            "Address not found",
+            "ADDRESS_NOT_FOUND"
+        );
+    }
+
+    res.status(200).json({
+        data: { address }
+    });
+}
+
 export async function deleteAddress(req, res) {
     const existingAddress = await prisma.address.findFirst({
         where: {
