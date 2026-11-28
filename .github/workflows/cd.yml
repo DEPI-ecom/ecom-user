@@ -1,5 +1,6 @@
 name: CD
 
+# Publishes the image only after CI succeeded for a push to main.
 on:
   workflow_run:
     workflows: ["CI"]

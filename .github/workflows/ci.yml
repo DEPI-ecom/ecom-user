@@ -40,4 +40,6 @@ jobs:
       - run: npx prisma migrate deploy
       - run: npm test
       - name: Build image
-        run: docker build -t ecom-user:ci .
+        run: |
+          NAME="${GITHUB_REPOSITORY#*/}"
+          docker build -t "${NAME,,}:ci" .
