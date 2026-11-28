@@ -5,6 +5,7 @@ import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import healthRoutes from "./routes/health.routes.js";
 import internalRoutes from "./routes/internal.routes.js";
+import { metricsHandler, metricsMiddleware } from "./middleware/metrics.middleware.js";
 
 import {
     notFound,
@@ -18,6 +19,8 @@ app.use(helmet());
 app.use(express.json({
     limit: "10kb"
 }));
+app.get("/metrics", metricsHandler);
+app.use(metricsMiddleware);
 
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
